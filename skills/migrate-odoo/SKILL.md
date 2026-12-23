@@ -70,8 +70,9 @@ how you freeze it. Identify the source first and read its section in
    user) and note whose keys are in `authorized_keys`. For Odoo.sh, Odoo Online
    and managed hosters, find out who can download a backup with the filestore.
 3. **GitHub.** calmo.cloud deploys custom addons from GitHub through its GitHub
-   App. `list_github_installations` shows whether the App is installed on the
-   account that holds the addon code.
+   App. `list_git_connections` shows whether the App is installed on the
+   account that holds the addon code: the connection for that account must
+   have the status `connected`.
 
 ## Phase 1 — inventory (read-only)
 
@@ -160,7 +161,7 @@ Write the plan down for the user and ask (`AskUserQuestion`, recommendation firs
 3. **Backup destination.** `list_backup_destinations`. The import stores the
    archive at the service's **primary** destination and is refused without one.
 4. **Repository.** `create_repository` with `is_private`, the
-   `github_app_installation_uuid` and the `branch` to discover addons on (it is
+   `git_connection_uuid` and the `branch` to discover addons on (it is
    not stored on the repository). Poll `get_repository` until `addons_count`
    stops growing. Connect each extra
    addon repository (OCA, vendors, submodules) the same way.
