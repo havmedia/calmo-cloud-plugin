@@ -160,9 +160,9 @@ Write the plan down for the user and ask (`AskUserQuestion`, recommendation firs
 3. **Backup destination.** `list_backup_destinations`. The import stores the
    archive at the service's **primary** destination and is refused without one.
 4. **Repository.** `create_repository` with `is_private`, the
-   `github_app_installation_uuid` and the `branch` to discover addons on (it is
-   not stored on the repository). Poll `get_repository` until `addons_count`
-   stops growing. Connect each extra
+   `git_connection_uuid` (from `list_git_connections`) and the `branch` to
+   discover addons on (it is not stored on the repository). Poll
+   `get_repository` until `addons_count` stops growing. Connect each extra
    addon repository (OCA, vendors, submodules) the same way.
 5. **Service.** `create_service` with the version, type `live`, the
    `extra_config` from the inventory, the backup destination, and **no custom
